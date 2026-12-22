@@ -67,6 +67,47 @@ st.markdown("""
         width: 100% !important; min-width: 0 !important; flex: 1 1 100% !important;
     }
 }
+
+/* Alrawi portal visual refresh */
+[data-testid="stAppViewContainer"] {background: linear-gradient(180deg,#edf3fa 0,#f7f9fc 460px,#f7f9fc 100%);}
+[data-testid="stMain"] .block-container {max-width: 1080px; padding-top: 3.2rem;}
+.alrawi-hero {background: linear-gradient(116deg,#102b47,#173e63); border: 0; border-radius: 18px; padding: 1.15rem 1.4rem; box-shadow: 0 8px 26px #142f4520; gap: 1rem;}
+.alrawi-hero img {background:white; border-radius:14px; padding:.45rem; width:78px; box-sizing:border-box;}
+[data-testid="stMain"] .alrawi-hero h1 {color:#fff; font-weight:800; letter-spacing:0;}
+[data-testid="stMain"] .alrawi-hero p {color:#dbe9f8; line-height:1.75;}
+.alrawi-start {background:#fff; border:1px solid #d5e4f3; border-right:4px solid #2177c7; border-radius:16px; padding:1.1rem 1.3rem; box-shadow:0 3px 14px #15365309;}
+.alrawi-start .alrawi-badge {background:#e8f4ff; border:0; color:#15558d;}
+[data-testid="stMain"] h2 {font-weight:800; font-size:clamp(1.35rem,2.4vw,1.8rem); margin-top:.32rem;}
+[data-testid="stMain"] [data-testid="stVideo"] {max-width:760px; margin:.15rem auto .5rem; border-radius:15px; overflow:hidden; background:#0f2843; outline:5px solid white; box-shadow:0 5px 25px #19334d26;}
+[data-testid="stMain"] [data-testid="stVideo"] iframe {border-radius:15px;}
+.alrawi-card-head {display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.8rem;}
+.alrawi-icon {display:inline-flex; justify-content:center; align-items:center; width:48px; height:48px; font-size:1.6rem; border-radius:13px; background:#e9f2fe; color:#164e82;}
+.alrawi-icon-2 {background:#e8f5f2; color:#176653;}
+.alrawi-icon-3 {background:#edf0fb; color:#3e558b;}
+.alrawi-module {font-size:1.15rem; font-weight:800; margin-bottom:.35rem;}
+.alrawi-code {font-size:.84rem; background:#eef4fb; padding:.15rem .5rem; border-radius:6px; margin-bottom:.55rem;}
+.alrawi-detail {min-height:3.1em; color:#4b6178; font-size:.92rem;}
+[data-testid="stMain"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .alrawi-module) {border:1px solid #d5e2ef; border-radius:17px; box-shadow:0 4px 16px #1739560b;}
+[data-testid="stMain"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .alrawi-price) {background:#f1f8f6; border:1px solid #cde7df; border-radius:17px;}
+[data-testid="stMain"] .alrawi-price {color:#175b50; font-size:1.2rem; margin:.1rem 0;}
+[data-testid="stMain"] [data-testid="stDownloadButton"] button {background:#185fa6; border:1px solid #185fa6; min-height:46px; border-radius:11px;}
+[data-testid="stMain"] [data-testid="stDownloadButton"] button:hover {background:#124c85; border-color:#124c85;}
+[data-testid="stMain"] [data-testid="stLinkButton"] a {min-height:46px;}
+[data-testid="stMain"] [data-testid="stLinkButton"] a[href*="api.whatsapp.com/send"] {background:#147755; border-color:#147755; color:#fff; box-shadow:0 3px 12px #146a4320;}
+[data-testid="stMain"] [data-testid="stLinkButton"] a[href*="api.whatsapp.com/send"] p {color:#fff;}
+[data-testid="stMain"] [data-testid="stLinkButton"] a[href*="api.whatsapp.com/send"]:hover {background:#105c42;}
+[data-testid="stMain"] [data-testid="stExpander"] details {background:white; border:1px solid #d8e4ef; border-radius:12px; box-shadow:0 2px 8px #17395607;}
+[data-testid="stMain"] [data-testid="stExpander"] summary {padding:.75rem .9rem; font-weight:700; color:#183e62;}
+[data-testid="stMain"] [data-testid="stExpander"] details[open] {border-color:#9bbfdf;}
+[data-testid="stMain"] [data-testid="stExpander"] summary:hover {background:#f1f7fe; color:#154a79;}
+@media (max-width:700px) {
+ [data-testid="stMain"] .block-container {padding:3rem .85rem 1.5rem;}
+ .alrawi-hero {padding:1rem; gap:.8rem;}
+ .alrawi-hero img {width:62px; padding:.3rem;}
+ .alrawi-start {padding:.95rem 1rem;}
+ .alrawi-detail {min-height:0;}
+ [data-testid="stMain"] [data-testid="stVideo"] {outline:3px solid white; margin-bottom:.35rem;}
+}
 </style>
 <div class="alrawi-hero">
     <img src="https://alrawitrucks.nl/images/alrawi-logo.png" alt="شعار مدرسة الراوي للتعليم النظري">
@@ -114,12 +155,13 @@ st.divider()
 
 st.header("المواد الدراسية المجانية")
 st.caption("اختر المادة المناسبة لك وحمّل ملخصها بصيغة PDF دون تسجيل دخول.")
+module_icons = {1: "🚦", 2: "🚛", 3: "🛡️"}
 for number, col in enumerate(st.columns(3), start=1):
     title, course, detail = labels[number]
     with col:
         with st.container(border=True):
             st.markdown(
-                f'<span class="alrawi-badge">ملخص مجاني</span>'
+                f'<div class="alrawi-card-head"><span class="alrawi-icon alrawi-icon-{number}" aria-hidden="true">{module_icons[number]}</span><span class="alrawi-badge">ملخص مجاني</span></div>'
                 f'<div class="alrawi-module">{title}</div>'
                 f'<span class="alrawi-code">{course}</span>'
                 f'<div class="alrawi-detail">{detail}</div>',
@@ -143,7 +185,7 @@ if other:
 
 st.header("الأسعار والتسجيل")
 with st.container(border=True):
-    st.markdown('<h3 class="alrawi-price">عرض سعر النظري للشاحنات – C وCode 95</h3>', unsafe_allow_html=True)
+    st.markdown('<h3 class="alrawi-price"><span aria-hidden="true">▤</span> عرض سعر النظري للشاحنات – C وCode 95</h3>', unsafe_allow_html=True)
     st.caption("اطّلع على عرض السعر الحالي لمعرفة تفاصيل التدريب النظري.")
     if offers:
         for path in offers:
