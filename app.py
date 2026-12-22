@@ -28,6 +28,12 @@ st.markdown("""
     display: inline-block; color: #125895; background: #e8f2ff; border: 1px solid #cfe2fa;
     padding: .18rem .65rem; border-radius: 999px; font-size: .82rem; font-weight: 700;
 }
+.alrawi-start {
+    padding: 1.15rem 1.35rem; background: #e4f0ff; border: 1px solid #b9d5f7;
+    border-right: 5px solid #1663aa; border-radius: 14px; margin: .1rem 0 .45rem;
+}
+.alrawi-start h2 {margin: .25rem 0 .15rem; font-size: clamp(1.35rem, 3vw, 1.9rem);}
+.alrawi-start p {margin: 0;}
 .alrawi-module {font-size: 1.06rem; font-weight: 700; color: #123457; margin-bottom: .2rem;}
 .alrawi-code {direction: ltr; display: inline-block; color: #1b5794; font-weight: 700; font-size: .88rem;}
 .alrawi-detail {color: #49627c; font-size: .88rem; line-height: 1.6; margin-bottom: .4rem;}
@@ -102,6 +108,24 @@ labels = {
     3: ("المادة الثالثة", "VM3-C", "التشريعات، أوقات القيادة والراحة والصحة والسلامة."),
 }
 
+st.markdown('<div class="alrawi-start"><span class="alrawi-badge">ابدأ من هنا</span><h2>كيف تصبح سائق شاحنة في هولندا؟</h2><p>شاهد الفيديو أولًا لتتعرّف على الطريق إلى رخصة الشاحنة والعمل كسائق محترف.</p></div>', unsafe_allow_html=True)
+video_col, steps_col = st.columns([1.1, 1])
+with video_col:
+    st.video("https://www.youtube.com/watch?v=abdlUuObWhA")
+with steps_col:
+    st.markdown("""
+**خطوات الحصول على C مع Code 95**
+
+1. تحتاج إلى رخصة سيارة B وأن تبلغ 18 عامًا على الأقل عند الحصول على C مع Code 95.
+2. قدّم التصريح الصحي (Gezondheidsverklaring) لدى CBR وأجرِ الفحص الطبي.
+3. حضّر لامتحانات النظري الثلاثة: RVM1-C وVM2-C وVM3-C.
+4. اجتز امتحان القيادة العملي واختباري المهارات العملية، ثم اطلب الرخصة من البلدية.
+
+للمقطورة الثقيلة يمكنك متابعة الحصول على CE بعد C.
+""")
+    st.link_button("الخطوات الرسمية لدى CBR", "https://www.cbr.nl/nl/rijbewijs-halen/vrachtauto/vrachtautorijbewijs-halen/stappen-vrachtautorijbewijs-met-code-95-halen-1", use_container_width=True)
+st.divider()
+
 st.header("المواد الدراسية المجانية")
 st.caption("اختر المادة المناسبة لك وحمّل ملخصها بصيغة PDF دون تسجيل دخول.")
 for number, col in enumerate(st.columns(3), start=1):
@@ -145,14 +169,45 @@ with st.container(border=True):
         st.caption("عرض السعر غير متاح حاليًا.")
     st.link_button("الاستفسار والتسجيل عبر الموقع الرسمي", "https://alrawitrucks.nl/#contact", use_container_width=True)
 
-st.header("كيف تبدأ؟")
-with st.expander("شاهد فيديو: كيف تصبح سائق شاحنة في هولندا", expanded=False):
-    st.video("https://www.youtube.com/watch?v=abdlUuObWhA")
+st.header("الأسئلة المتكررة")
+faq = [
+    ("ما الفرق بين C وCE وCode 95؟",
+     "C هي رخصة الشاحنة الثقيلة. CE مطلوبة عندما تقود شاحنة C مع مقطورة يزيد وزنها الأقصى المسموح به على 750 كغ. Code 95 هو تأهيل مهني تحتاج إليه عادة للعمل سائقًا محترفًا."),
+    ("كم عمري يجب أن يكون؟ وهل أحتاج إلى رخصة B؟",
+     "تحتاج إلى رخصة B. الحد الأدنى للحصول على C مع Code 95 هو 18 عامًا، أما C للاستخدام الخاص دون Code 95 فهو 21 عامًا."),
+    ("كم امتحانًا أحتاج لنظري الشاحنات؟",
+     "لرخصة C مع Code 95 تحتاج إلى ثلاثة امتحانات نظرية: RVM1-C وVM2-C وVM3-C. إذا أردت C للاستخدام الخاص فقط، يكفي نظري المادة الأولى بالإضافة إلى امتحان القيادة."),
+    ("كم عدد الأسئلة ومدة الامتحان ودرجة النجاح؟",
+     "كل امتحان نظري للشاحنات يتكون من 65 سؤالًا ومدته الأساسية 80 دقيقة. تحتاج إلى 52 إجابة صحيحة على الأقل. نتيجة النجاح صالحة لمدة سنتين."),
+    ("متى يمكنني إجراء الامتحان العملي؟",
+     "بعد النجاح في المادة الأولى RVM1-C واستيفاء الشروط الأخرى يمكنك إجراء امتحان القيادة. يمكن تقديم المادتين الثانية والثالثة قبل العملي أو بعده. وتحتاج للحصول على Code 95 إلى اختبارين عمليين إضافيين."),
+    ("هل أستطيع الدراسة بالعربية والامتحان مع مترجم؟",
+     "نعم، نوفر ملخصات وتدريبًا بالعربية. يمكن حجز النظري المناسب مع مترجم عربي حسب نوع الامتحان والتوفر. تواصل معنا لتنسيق الحجز."),
+    ("هل الفحص الطبي ضروري؟",
+     "نعم. عند الحصول على رخصة C يلزم تقديم التصريح الصحي وإجراء فحص طبي حتى يقرر CBR أهليتك الصحية. من الأفضل بدء هذا الإجراء مبكرًا لتجنب تأخير التخطيط."),
+    ("كم تكلف الدراسة وكم تستغرق؟",
+     "يمكنك تنزيل عرض سعر النظري الحالي من قسم الأسعار أعلاه. مدة التدريب تختلف بحسب استعدادك، وعدد الدروس والمواعيد المتاحة. تواصل معنا للحصول على خطة مناسبة."),
+    ("كيف أجدد Code 95؟",
+     "صلاحية Code 95 خمس سنوات، ويُجدّد عادة بإتمام 35 ساعة تدريب مستمر (Nascholing) خلال المدة المطلوبة."),
+    ("لدي رخصة شاحنة من بلد آخر، هل يجب أن أبدأ من جديد؟",
+     "ليس بالضرورة. يعتمد ذلك على بلد إصدار الرخصة ووضع الاعتراف بها وشهاداتك السابقة. أرسل للمدرسة معلومات فئة الرخصة وبلد إصدارها لنراجع حالتك؛ لا ترسل وثائق شخصية في نموذج عام."),
+]
+for question, answer in faq:
+    with st.expander(question, expanded=False):
+        st.write(answer)
+        if question == "هل أستطيع الدراسة بالعربية والامتحان مع مترجم؟":
+            st.link_button("حجز امتحان الشاحنات مع مترجم", "https://alrawitrucks.nl/reserve-exam/truck", use_container_width=True)
+
+st.caption("المصادر الرسمية: [خطوات الحصول على C مع Code 95 (CBR)](https://www.cbr.nl/nl/rijbewijs-halen/vrachtauto/vrachtautorijbewijs-halen/stappen-vrachtautorijbewijs-met-code-95-halen-1) · [الامتحانات النظرية (CBR)](https://www.cbr.nl/nl/rijbewijs-halen/vrachtauto/vrachtautorijbewijs-halen/theorie-examens-vrachtauto/hoe-gaan-de-theorie-examens-vrachtauto) · [فئات رخص الشاحنات](https://www.rijksoverheid.nl/themas/verkeer-en-vervoer/rijbewijs/vraag-en-antwoord/rijbewijs/rijbewijs-vrachtwagen) · [تجديد Code 95](https://ondernemersplein.overheid.nl/wetten-en-regels/code-95-beroepschauffeurs/).")
+
+st.header("نحن هنا لمساعدتك")
+st.write("هل لديك سؤال لم تجد إجابته؟ جرّب الامتحان المجاني أو تواصل مع فريق مدرسة الراوي.")
 left, right = st.columns(2)
 with left:
     st.link_button("جرّب امتحانًا مجانيًا", "https://alrawitrucks.nl/free-exam/2?lang=ar", use_container_width=True)
 with right:
     st.link_button("زيارة الموقع الرسمي Alrawi Trucks", "https://alrawitrucks.nl/", use_container_width=True)
+st.link_button("تواصل معنا عبر واتساب", "https://api.whatsapp.com/send?phone=+31687460636&text=ar-Hello", use_container_width=True)
 
 st.divider()
 st.caption("© Alrawi Trucks – جميع الحقوق محفوظة")
